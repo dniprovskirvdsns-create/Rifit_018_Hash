@@ -1,0 +1,47 @@
+#include <windows.h>
+#include "../include/rift_meta.hpp"
+
+#define RIFT_STR_IMPL(x) #x
+#define RIFT_TO_STR(x) RIFT_STR_IMPL(x)
+
+#ifndef RIFT_DLL_INTERNAL_NAME
+#define RIFT_DLL_INTERNAL_NAME librift_module.dll
+#endif
+
+#ifndef RIFT_DLL_FILE_DESC
+#define RIFT_DLL_FILE_DESC Rifit_Dynamic_Library_Module
+#endif
+
+VS_VERSION_INFO VERSIONINFO
+FILEVERSION RIFT_META_VER_NUM
+PRODUCTVERSION RIFT_META_VER_NUM
+FILEFLAGSMASK VS_FFI_FILEFLAGSMASK
+#ifdef _DEBUG
+FILEFLAGS VS_FF_DEBUG
+#else
+FILEFLAGS 0x0L
+#endif
+FILEOS VOS_NT_WINDOWS32
+FILETYPE VFT_DLL
+FILESUBTYPE VFT2_UNKNOWN
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904B0"
+        BEGIN
+            VALUE "CompanyName", RIFT_META_COMPANY_NAME
+            VALUE "FileDescription", RIFT_TO_STR(RIFT_DLL_FILE_DESC)
+            VALUE "FileVersion", RIFT_META_FILE_VERSION
+            VALUE "InternalName", RIFT_TO_STR(RIFT_DLL_INTERNAL_NAME)
+            VALUE "OriginalFilename", RIFT_TO_STR(RIFT_DLL_INTERNAL_NAME)
+            VALUE "ProductName", RIFT_META_PRODUCT_NAME
+            VALUE "ProductVersion", RIFT_META_FILE_VERSION
+            VALUE "LegalCopyright", RIFT_META_COPYRIGHT
+            VALUE "RiftMeta", RIFT_META_DB_HEADER
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0409, 1200
+    END
+END

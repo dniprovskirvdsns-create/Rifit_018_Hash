@@ -1,0 +1,38 @@
+#include <windows.h>
+#include "../include/rift_meta.hpp"
+
+101 ICON "icons/rifit.ico"
+
+VS_VERSION_INFO VERSIONINFO
+FILEVERSION RIFT_META_VER_NUM
+PRODUCTVERSION RIFT_META_VER_NUM
+FILEFLAGSMASK VS_FFI_FILEFLAGSMASK
+#ifdef _DEBUG
+FILEFLAGS VS_FF_DEBUG
+#else
+FILEFLAGS 0x0L
+#endif
+FILEOS VOS_NT_WINDOWS32
+FILETYPE VFT_APP
+FILESUBTYPE VFT2_UNKNOWN
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904B0"
+        BEGIN
+            VALUE "CompanyName", RIFT_META_COMPANY_NAME
+            VALUE "FileDescription", "Rifit Hash Utility (GUI / CLI / CMD / BASH / DLL)"
+            VALUE "FileVersion", RIFT_META_FILE_VERSION
+            VALUE "InternalName", "rift_hash"
+            VALUE "OriginalFilename", "rift_hash.exe"
+            VALUE "ProductName", RIFT_META_PRODUCT_NAME
+            VALUE "ProductVersion", RIFT_META_FILE_VERSION
+            VALUE "LegalCopyright", RIFT_META_COPYRIGHT
+            VALUE "RiftMeta", RIFT_META_DB_HEADER
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0409, 1200
+    END
+END
